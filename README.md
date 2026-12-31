@@ -43,13 +43,14 @@ npm run preview
 │   ├── FAQSection.jsx  # Perguntas frequentes
 │   ├── Telas.jsx       # Telas do sistema recriadas, com dados fictícios
 │   ├── comum.jsx       # Links, ícones e logo
+│   ├── efeitos.js      # Menu ativo e entrada suave das seções
 │   └── styles.css
 └── dist/               # Build gerado (não versionado)
 ```
 
 ## Seções da página
 
-Abertura, Para quem, Recursos, Como funciona, Conformidade, Segurança e privacidade, Como começar, Perguntas frequentes, Contato e Rodapé, além do botão flutuante de WhatsApp.
+Abertura, Para quem, Recursos, Como funciona, Conformidade, Segurança e privacidade, Perguntas frequentes, Contato e Rodapé, além do botão flutuante de WhatsApp.
 
 ## Publicação no domínio do sistema
 

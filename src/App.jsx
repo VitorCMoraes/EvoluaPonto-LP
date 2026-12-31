@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import FAQSection from './FAQSection'
+import { useEntradaSuave, useSecaoAtual } from './efeitos'
 import { Icone, Logo, SECOES, SYSTEM_LINK, WA_LINK, WhatsAppFlutuante } from './comum'
 import {
   TelaBancoDeHoras,
@@ -21,6 +22,7 @@ function LinkWhatsApp({ className = 'botao', children }) {
 function Cabecalho() {
   const [aberto, setAberto] = useState(false)
   const fechar = () => setAberto(false)
+  const atual = useSecaoAtual()
 
   return (
     <header className="cabecalho">
@@ -38,7 +40,14 @@ function Cabecalho() {
         </button>
         <nav id="menu" className={aberto ? 'menu aberto' : 'menu'}>
           {SECOES.map(s => (
-            <a key={s.id} href={`#${s.id}`} onClick={fechar}>{s.nome}</a>
+            <a
+              key={s.id}
+              href={`#${s.id}`}
+              aria-current={atual === s.id ? 'location' : undefined}
+              onClick={fechar}
+            >
+              {s.nome}
+            </a>
           ))}
           <a className="botao claro" href={SYSTEM_LINK}>Acessar sistema</a>
         </nav>
@@ -61,6 +70,11 @@ function Abertura() {
             <LinkWhatsApp>Solicitar demonstração</LinkWhatsApp>
             <a className="botao contorno" href={SYSTEM_LINK}>Acessar sistema</a>
           </div>
+          <ul className="selos">
+            {['Sem relógio físico', 'Funciona no navegador', 'Arquivos AFD e AEJ'].map(texto => (
+              <li key={texto}><Icone nome="visto" tamanho={18} />{texto}</li>
+            ))}
+          </ul>
         </div>
         <div className="vitrine">
           <TelaPainel />
@@ -157,7 +171,8 @@ function Recursos() {
 }
 
 const PASSOS = [
-  ['Cadastre', 'Empresa, unidades, escalas e colaboradores.'],
+  ['Conheça', 'Você chama a nossa equipe no WhatsApp e vê o sistema funcionando.'],
+  ['Cadastre', 'Empresa, unidades, escalas e colaboradores, com um representante nos primeiros passos.'],
   ['Registre', 'Cada colaborador bate o ponto pelo navegador.'],
   ['Feche o mês', 'Resolva as pendências e exporte os relatórios.'],
 ]
@@ -167,7 +182,7 @@ function ComoFunciona() {
     <section id="como-funciona" className="secao">
       <div className="conteudo">
         <h2>Como funciona</h2>
-        <ol className="grade tres passos">
+        <ol className="grade quatro passos">
           {PASSOS.map(([titulo, texto]) => (
             <li key={titulo} className="cartao-site">
               <h3>{titulo}</h3>
@@ -226,31 +241,6 @@ function Seguranca() {
   )
 }
 
-const INICIO = [
-  ['Contato', 'Você chama a nossa equipe no WhatsApp.'],
-  ['Demonstração', 'Mostramos o sistema funcionando e tiramos suas dúvidas.'],
-  ['Cadastro', 'Empresa, unidades, escalas e colaboradores entram no sistema.'],
-  ['Implantação', 'Um representante acompanha os primeiros passos.'],
-]
-
-function ComoComecar() {
-  return (
-    <section id="como-comecar" className="secao">
-      <div className="conteudo">
-        <h2>Como começar</h2>
-        <ol className="grade quatro passos">
-          {INICIO.map(([titulo, texto]) => (
-            <li key={titulo} className="cartao-site">
-              <h3>{titulo}</h3>
-              <p>{texto}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  )
-}
-
 function Contato() {
   return (
     <section id="contato" className="secao">
@@ -282,6 +272,8 @@ function Rodape() {
 }
 
 export default function App() {
+  useEntradaSuave()
+
   return (
     <>
       <Cabecalho />
@@ -292,7 +284,6 @@ export default function App() {
         <ComoFunciona />
         <Conformidade />
         <Seguranca />
-        <ComoComecar />
         <FAQSection />
         <Contato />
       </main>
