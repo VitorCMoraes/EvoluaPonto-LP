@@ -1,16 +1,10 @@
-# Evolua Ponto — Landing Page
+# Evolua Ponto — Site oficial
 
-Landing page institucional do **Evolua Ponto**, sistema SaaS de controle de ponto eletrônico para empresas brasileiras. Desenvolvida em React + Vite, apresenta os principais diferenciais do produto e direciona leads para um atendimento via WhatsApp.
+Site do **Evolua Ponto**, sistema de controle de ponto eletrônico. Página única em React + Vite, com a mesma identidade do sistema (azul `#0088CE`, fonte Nunito) e botões de demonstração via WhatsApp.
 
 ## Stack
 
-| Tecnologia | Versão |
-|---|---|
-| React | 18.x |
-| Vite | 5.x |
-| @vitejs/plugin-react | 4.x |
-
-Sem dependências de UI externas — estilos escritos via CSS-in-JS inline e um bloco `<style>` global.
+React 18 e Vite 5, sem bibliotecas de UI. Os estilos ficam em `src/styles.css`.
 
 ## Pré-requisitos
 
@@ -42,29 +36,32 @@ npm run preview
 ## Estrutura do projeto
 
 ```
-evolua-ponto-lp/
-├── index.html          # Ponto de entrada HTML
-├── vite.config.js      # Configuração do Vite
+├── index.html          # Título, descrição e fonte
 ├── src/
 │   ├── main.jsx        # Bootstrap do React
-│   └── App.jsx         # Toda a aplicação (componentes e seções)
+│   ├── App.jsx         # Seções da página
+│   ├── FAQSection.jsx  # Perguntas frequentes
+│   ├── Telas.jsx       # Telas do sistema recriadas, com dados fictícios
+│   ├── comum.jsx       # Links, ícones e logo
+│   └── styles.css
 └── dist/               # Build gerado (não versionado)
 ```
 
 ## Seções da página
 
-| # | Seção | Descrição |
-|---|---|---|
-| 0 | Navbar | Barra fixa com CTA de contato |
-| 1 | Hero | Headline principal e mockup do sistema |
-| 2 | Problema | Dores comuns de quem ainda usa planilhas |
-| 3 | Bater Ponto | Registro com GPS e hash SHA-256 |
-| 4 | Espelho de Ponto | Relatório digital auditável |
-| 5 | Gestão | Painel completo para gestores |
-| 6 | Conformidade | Geração de AFD/AEJ exigidos pelo MTE |
-| 7 | Como Funciona | Fluxo em 3 passos |
-| 8 | CTA Final | Chamada para demonstração gratuita |
+Abertura, Para quem, Recursos, Como funciona, Conformidade, Segurança e privacidade, Como começar, Perguntas frequentes, Contato e Rodapé, além do botão flutuante de WhatsApp.
+
+## Publicação no domínio do sistema
+
+O `nginx.conf` do sistema só encaminha para este projeto `/`, `/assets/` e `/LoginAnimation.json`. Por isso:
+
+- o site é uma página única (uma rota nova exige alterar o nginx);
+- imagens devem ser importadas no código (saem em `/assets/`), nunca colocadas em `public/`.
+
+A imagem de prévia de links (`public/previa.png`) é a exceção: é referenciada pelo endereço absoluto da Vercel.
+
+`/login` e `/politica-de-privacidade` são atendidas pelo sistema e não abrem no servidor local.
 
 ## Contato / CTA
 
-Todos os botões redirecionam para o WhatsApp do time comercial. Para atualizar o número ou a mensagem pré-preenchida, edite a constante `WA_LINK` no topo de [src/App.jsx](src/App.jsx).
+Número e mensagem do WhatsApp ficam na constante `WA_LINK`, em [src/comum.jsx](src/comum.jsx).
