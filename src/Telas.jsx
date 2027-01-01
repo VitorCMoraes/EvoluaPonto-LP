@@ -1,6 +1,7 @@
 // Telas do sistema recriadas em código, com dados fictícios. São apenas ilustrativas:
 // não têm elementos interativos e ficam escondidas dos leitores de tela.
 import { Icone } from './comum'
+import mapa from './assets/mapa.jpg'
 
 function Janela({ titulo, menu, ativo, children }) {
   return (
@@ -164,9 +165,8 @@ export function TelaBaterPonto() {
         Bater ponto
       </div>
       <div className="mapa">
-        <span className="raio">
-          <Icone nome="local" tamanho={24} />
-        </span>
+        <img src={mapa} alt="" width="230" height="168" />
+        <span>© OpenStreetMap</span>
       </div>
       <div className="ponto">
         <b className="hora">08:02:14</b>
