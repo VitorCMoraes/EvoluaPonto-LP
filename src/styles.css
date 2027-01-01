@@ -101,8 +101,6 @@ h3 { font-size: 1.25rem; font-weight: 700; margin: 14px 0 6px; }
 /* Recursos */
 .recurso { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-bottom: 64px; }
 .recurso:nth-of-type(even) > :first-child { order: 2; }
-.recurso h2 { text-align: left; font-size: 1.5rem; margin: 16px 0 8px; }
-.recurso > .celular { justify-self: center; width: 100%; max-width: 250px; }
 
 /* Passos */
 .passos { list-style: none; counter-reset: passo; }
@@ -149,18 +147,6 @@ h3 { font-size: 1.25rem; font-weight: 700; margin: 14px 0 6px; }
 /* Entrada suave ao rolar (classes aplicadas por efeitos.js) */
 .surgir { opacity: 0; translate: 0 22px; }
 .surgir.visivel { opacity: 1; translate: 0 0; transition: opacity 0.6s ease var(--atraso), translate 0.6s ease var(--atraso); }
-
-/* Páginas internas */
-.mais { text-align: center; margin-top: 32px; }
-.topo-pagina { text-align: center; }
-.topo-pagina p { color: var(--suave); margin-top: 16px; }
-.topo-pagina + .secao { padding-top: 0; }
-.lista { list-style: none; margin-top: 16px; display: grid; gap: 8px; }
-.lista li { display: flex; gap: 10px; color: var(--suave); }
-.lista svg { flex: none; margin-top: 4px; color: var(--azul); }
-.cartao-site.escolhido { border: 2px solid var(--azul); }
-.etiqueta { display: inline-block; margin-bottom: 12px; padding: 2px 12px; border-radius: 999px; background: var(--azul); color: #fff; font-size: 0.8rem; font-weight: 700; }
-.norma { margin-top: 10px; font-size: 0.85rem; color: var(--suave); }
 
 /* ── Telas do sistema recriadas ── */
 .tela { background: var(--fundo); border-radius: 18px; border: 1px solid var(--borda); box-shadow: 0 18px 50px rgba(0, 25, 85, 0.14); overflow: hidden; font-size: 12px; line-height: 1.4; text-align: left; user-select: none; }

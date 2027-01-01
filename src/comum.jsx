@@ -5,9 +5,9 @@ export const WA_LINK =
 export const SYSTEM_LINK = '/login'
 
 export const SECOES = [
-  { id: 'recursos', nome: 'Recursos', pagina: '/recursos' },
+  { id: 'recursos', nome: 'Recursos' },
   { id: 'como-funciona', nome: 'Como funciona' },
-  { id: 'conformidade', nome: 'Conformidade', pagina: '/conformidade' },
+  { id: 'conformidade', nome: 'Conformidade' },
   { id: 'duvidas', nome: 'Dúvidas' },
   { id: 'contato', nome: 'Contato' },
 ]
@@ -49,9 +49,9 @@ export function Icone({ nome, tamanho = 20 }) {
   )
 }
 
-export function Logo({ href = '#inicio' }) {
+export function Logo() {
   return (
-    <a className="logo" href={href}>
+    <a className="logo" href="#inicio">
       <span className="logo-marca" aria-hidden="true">{'<EP>'}</span>
       Evolua Ponto
     </a>

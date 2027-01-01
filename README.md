@@ -1,6 +1,6 @@
 # Evolua Ponto — Site oficial
 
-Site do **Evolua Ponto**, sistema de controle de ponto eletrônico. Três páginas (inicial, Recursos e Conformidade) em React + Vite, com a mesma identidade do sistema (azul `#0088CE`, fonte Nunito) e botões de demonstração via WhatsApp.
+Site do **Evolua Ponto**, sistema de controle de ponto eletrônico. Página única em React + Vite, com a mesma identidade do sistema (azul `#0088CE`, fonte Nunito) e botões de demonstração via WhatsApp.
 
 ## Stack
 
@@ -36,16 +36,10 @@ npm run preview
 ## Estrutura do projeto
 
 ```
-├── index.html          # Página inicial: título, descrição e fonte
-├── recursos.html       # Página de Recursos
-├── conformidade.html   # Página de Conformidade
-├── vercel.json         # Endereços sem .html
-├── nginx-site.conf     # Trecho para o nginx do sistema
+├── index.html          # Título, descrição e fonte
 ├── src/
 │   ├── main.jsx        # Bootstrap do React
-│   ├── App.jsx         # Seções da página inicial
-│   ├── Layout.jsx      # Cabeçalho, contato e rodapé das três páginas
-│   ├── paginas/        # Recursos e Conformidade
+│   ├── App.jsx         # Seções da página
 │   ├── FAQSection.jsx  # Perguntas frequentes
 │   ├── Telas.jsx       # Telas do sistema recriadas, com dados fictícios
 │   ├── comum.jsx       # Links, ícones e logo
@@ -62,7 +56,7 @@ Abertura, Para quem, Recursos, Como funciona, Conformidade, Segurança e privaci
 
 O `nginx.conf` do sistema só encaminha para este projeto `/`, `/assets/` e `/LoginAnimation.json`. Por isso:
 
-- cada página nova exige um bloco no nginx (os de Recursos e Conformidade estão em `nginx-site.conf`);
+- o site é uma página única (uma rota nova exige alterar o nginx);
 - imagens devem ser importadas no código (saem em `/assets/`), nunca colocadas em `public/`.
 
 A imagem de prévia de links (`public/previa.png`) é a exceção: é referenciada pelo endereço absoluto da Vercel.

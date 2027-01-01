@@ -1,7 +1,60 @@
+import { useState } from 'react'
 import FAQSection from './FAQSection'
-import Layout, { LinkWhatsApp } from './Layout'
-import { Icone, SYSTEM_LINK } from './comum'
-import { TelaBaterPonto, TelaPainel } from './Telas'
+import { useEntradaSuave, useSecaoAtual } from './efeitos'
+import { Icone, Logo, SECOES, SYSTEM_LINK, WA_LINK, WhatsAppFlutuante } from './comum'
+import {
+  TelaBancoDeHoras,
+  TelaBaterPonto,
+  TelaComprovante,
+  TelaEspelho,
+  TelaPainel,
+  TelaSolicitacoes,
+} from './Telas'
+
+function LinkWhatsApp({ className = 'botao', children }) {
+  return (
+    <a className={className} href={WA_LINK} target="_blank" rel="noopener noreferrer">
+      {children}
+    </a>
+  )
+}
+
+function Cabecalho() {
+  const [aberto, setAberto] = useState(false)
+  const fechar = () => setAberto(false)
+  const atual = useSecaoAtual()
+
+  return (
+    <header className="cabecalho">
+      <div className="conteudo cabecalho-linha">
+        <Logo />
+        <button
+          type="button"
+          className="menu-botao"
+          aria-expanded={aberto}
+          aria-controls="menu"
+          aria-label={aberto ? 'Fechar menu' : 'Abrir menu'}
+          onClick={() => setAberto(!aberto)}
+        >
+          <Icone nome={aberto ? 'fechar' : 'menu'} tamanho={26} />
+        </button>
+        <nav id="menu" className={aberto ? 'menu aberto' : 'menu'}>
+          {SECOES.map(s => (
+            <a
+              key={s.id}
+              href={`#${s.id}`}
+              aria-current={atual === s.id ? 'location' : undefined}
+              onClick={fechar}
+            >
+              {s.nome}
+            </a>
+          ))}
+          <a className="botao claro" href={SYSTEM_LINK}>Acessar sistema</a>
+        </nav>
+      </div>
+    </header>
+  )
+}
 
 function Abertura() {
   return (
@@ -54,14 +107,38 @@ function ParaQuem() {
   )
 }
 
-// Resumo: as telas e os detalhes ficam na página de Recursos
-const RECURSOS = [
-  ['relogio', 'Bater ponto', 'Entrada e saída pelo navegador, com localização e comprovante.'],
-  ['inicio', 'Espelho de ponto', 'O mês dia a dia, com batidas e saldo de horas.'],
-  ['lapis', 'Solicitações', 'Ajustes de batida e atestados, com aprovação.'],
-  ['banco', 'Banco de horas', 'Saldo por colaborador e conferência antes do fechamento.'],
-  ['equipe', 'Equipes e unidades', 'Vários estabelecimentos, escalas e feriados.'],
-  ['documento', 'Relatórios', 'PDF, Excel, AFD e AEJ.'],
+const DESTAQUES = [
+  {
+    icone: 'relogio',
+    titulo: 'Bater ponto',
+    texto: 'Mapa com o local de trabalho, confirmação antes de gravar e comprovante com NSR e código SHA-256.',
+    Tela: TelaComprovante,
+  },
+  {
+    icone: 'inicio',
+    titulo: 'Espelho de ponto',
+    texto: 'O mês dia a dia, com batidas, folgas, feriados e saldo de horas.',
+    Tela: TelaEspelho,
+  },
+  {
+    icone: 'lapis',
+    titulo: 'Solicitações',
+    texto: 'Inclusão, correção ou anulação de batida e envio de atestado com anexo.',
+    Tela: TelaSolicitacoes,
+  },
+  {
+    icone: 'banco',
+    titulo: 'Banco de horas e fechamento',
+    texto: 'Saldo por colaborador, extrato, ajustes e conferência antes de fechar o mês.',
+    Tela: TelaBancoDeHoras,
+  },
+]
+
+const OUTROS = [
+  ['painel', 'Painel gerencial', 'Pendências e divergências reunidas na primeira tela.'],
+  ['equipe', 'Equipes e unidades', 'Vários estabelecimentos, cada um com seu raio, além de escalas e feriados.'],
+  ['documento', 'Relatórios', 'Espelho em PDF e Excel, resumo para a folha, AFD e AEJ.'],
+  ['agenda', 'Google Agenda', 'O colaborador horista conecta a conta e recebe os turnos na agenda, com lembretes.'],
 ]
 
 function Recursos() {
@@ -69,8 +146,18 @@ function Recursos() {
     <section id="recursos" className="secao alternada">
       <div className="conteudo">
         <h2>Recursos</h2>
-        <div className="grade tres">
-          {RECURSOS.map(([icone, titulo, texto]) => (
+        {DESTAQUES.map(({ icone, titulo, texto, Tela }) => (
+          <article key={titulo} className="recurso">
+            <div>
+              <span className="bolha"><Icone nome={icone} /></span>
+              <h3>{titulo}</h3>
+              <p>{texto}</p>
+            </div>
+            <Tela />
+          </article>
+        ))}
+        <div className="grade duas">
+          {OUTROS.map(([icone, titulo, texto]) => (
             <article key={titulo} className="cartao-site">
               <span className="bolha"><Icone nome={icone} /></span>
               <h3>{titulo}</h3>
@@ -78,9 +165,6 @@ function Recursos() {
             </article>
           ))}
         </div>
-        <p className="mais">
-          <a className="botao contorno" href="/recursos">Ver os recursos em detalhe</a>
-        </p>
       </div>
     </section>
   )
@@ -120,9 +204,6 @@ function Conformidade() {
           Arquivos AFD e AEJ com assinatura digital e comprovante a cada registro. O uso como REP-A
           exige acordo ou convenção coletiva.
         </p>
-        <p className="mais">
-          <a className="botao claro" href="/conformidade">Entenda a conformidade</a>
-        </p>
       </div>
     </section>
   )
@@ -160,16 +241,54 @@ function Seguranca() {
   )
 }
 
-export default function App() {
+function Contato() {
   return (
-    <Layout pagina="inicio">
-      <Abertura />
-      <ParaQuem />
-      <Recursos />
-      <ComoFunciona />
-      <Conformidade />
-      <Seguranca />
-      <FAQSection />
-    </Layout>
+    <section id="contato" className="secao">
+      <div className="conteudo estreito contato">
+        <h2>Veja o Evolua Ponto funcionando</h2>
+        <p>Fale com a nossa equipe e agende uma demonstração.</p>
+        <LinkWhatsApp>Chamar no WhatsApp</LinkWhatsApp>
+      </div>
+    </section>
+  )
+}
+
+function Rodape() {
+  return (
+    <footer className="rodape">
+      <div className="conteudo">
+        <Logo />
+        <nav aria-label="Rodapé">
+          {SECOES.map(s => (
+            <a key={s.id} href={`#${s.id}`}>{s.nome}</a>
+          ))}
+          <a href={SYSTEM_LINK}>Acessar sistema</a>
+          <a href="/politica-de-privacidade">Política de Privacidade</a>
+        </nav>
+        <p>© {new Date().getFullYear()} Evolua Ponto. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+  )
+}
+
+export default function App() {
+  useEntradaSuave()
+
+  return (
+    <>
+      <Cabecalho />
+      <main>
+        <Abertura />
+        <ParaQuem />
+        <Recursos />
+        <ComoFunciona />
+        <Conformidade />
+        <Seguranca />
+        <FAQSection />
+        <Contato />
+      </main>
+      <Rodape />
+      <WhatsAppFlutuante />
+    </>
   )
 }

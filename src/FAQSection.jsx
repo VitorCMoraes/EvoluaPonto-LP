@@ -4,7 +4,7 @@ import { WA_LINK } from './comum'
 const FAQS = [
   {
     q: 'O sistema substitui o relógio de ponto físico?',
-    a: 'O Evolua Ponto é um REP-A (Registrador Eletrônico de Ponto Alternativo), modalidade prevista na Portaria MTP 671/2021. Para uso regularizado, a empresa precisa ter convenção ou acordo coletivo vigente que autorize sistemas alternativos de ponto — o que é comum em diversas categorias. Nosso representante orienta você nessa verificação antes da contratação.',
+    a: 'O Evolua Ponto é um REP-A (Registrador Eletrônico de Ponto Alternativo), modalidade prevista na Portaria MTE 671/2021. Para uso regularizado, a empresa precisa ter convenção ou acordo coletivo vigente que autorize sistemas alternativos de ponto — o que é comum em diversas categorias. Nosso representante orienta você nessa verificação antes da contratação.',
   },
   {
     q: 'Precisa instalar algum aplicativo?',
